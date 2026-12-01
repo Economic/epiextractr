@@ -82,11 +82,27 @@ warn_partial_year <- function(files, sample, year, .quiet = FALSE) {
   if (is_monthly && !.quiet) {
     prefix <- monthly_prefix(sample, year)
     months <- sub(paste0(".*", prefix), "", basename(files))
-    months <- sub("\\.feather$", "", months)
-    months <- paste(months, collapse = " ")
-    cli::cli_alert_warning("Data for year {year} only includes months {months}")
+    months <- as.integer(sub("\\.feather$", "", months))
+    month_ranges <- format_month_ranges(months)
+    cli::cli_alert_warning(
+      "Data for year {year} only includes {cli::qty(length(months))}month{?s} {month_ranges}"
+    )
   }
   is_monthly
+}
+
+# collapse month numbers into ranges, e.g. c(1:3, 5, 7:8) -> "1-3, 5, 7-8"
+format_month_ranges <- function(months) {
+  months <- sort(unique(as.integer(months)))
+  runs <- split(months, cumsum(c(1, diff(months) != 1)))
+  parts <- vapply(
+    runs,
+    function(r) {
+      if (length(r) == 1) as.character(r) else paste0(r[1], "-", r[length(r)])
+    },
+    character(1)
+  )
+  paste(parts, collapse = ", ")
 }
 
 # known data gaps — update this list when new gaps are identified
