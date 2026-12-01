@@ -1,3 +1,7 @@
+# epiextractr 0.13.0
+* read extracts with `arrow::read_ipc_file()`, avoiding deprecation warnings from `read_feather()` in arrow 26.0.0; now requires arrow >= 9.0.0
+* partial-year notes now show month ranges (e.g., "months 1-10"), and year coverage notes print in year order
+
 # epiextractr 0.12.1
 * export `load_march()` for loading CPS March (ASEC) files
 

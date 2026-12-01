@@ -1,7 +1,7 @@
 Package: epiextractr
 Type: Package
 Title: Tools to use Economic Policy Institute Microdata Extracts 
-Version: 0.12.1
+Version: 0.13.0
 Authors@R: 
     c(person(given = "Ben",
              family = "Zipperer",
@@ -19,7 +19,7 @@ Imports:
     cli,
     purrr,
     tibble,
-    arrow (>= 2.0),
+    arrow (>= 9.0.0),
     magrittr,
     rlang,
     data.table,
@@ -35,6 +35,6 @@ Suggests:
     withr
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 8.0.0
 Config/testthat/edition: 3
 Config/Needs/website: economic/epitemplate
+Config/roxygen2/version: 8.1.1

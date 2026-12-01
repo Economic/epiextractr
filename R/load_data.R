@@ -38,10 +38,9 @@ cps_files <- function(
   files <- unlist(lapply(years, function(year) {
     year_files <- resolve_year_files(sample, year, extracts_dir)
     warn_partial_year(year_files, sample, year, .quiet)
+    warn_known_gaps(year, .quiet)
     year_files
   }))
-
-  warn_known_gaps(years, .quiet)
 
   files
 }
@@ -133,7 +132,7 @@ load_cps <- function(
 
     # read each file directly
     the_data <- lapply(.files, function(f) {
-      arrow::read_feather(f, col_select = c(...))
+      arrow::read_ipc_file(f, col_select = c(...))
     }) %>%
       bind_cps(version_check = .version_check)
   } else {
@@ -154,8 +153,6 @@ load_cps <- function(
       }) %>%
       # stack the data and add version attributes
       bind_cps(version_check = .version_check)
-
-    warn_known_gaps(.years, .quiet)
   }
 
   # display version information
@@ -278,14 +275,15 @@ read_single_year <- function(
 ) {
   files <- resolve_year_files(sample, year, extracts_dir)
   warn_partial_year(files, sample, year, .quiet)
+  warn_known_gaps(year, .quiet)
 
   if (length(files) == 1) {
-    return(arrow::read_feather(files, col_select = c(...)))
+    return(arrow::read_ipc_file(files, col_select = c(...)))
   }
 
   # multiple files = monthly data
   monthly_data <- lapply(files, function(f) {
-    arrow::read_feather(f, col_select = c(...))
+    arrow::read_ipc_file(f, col_select = c(...))
   })
 
   return(bind_cps(monthly_data, version_check))

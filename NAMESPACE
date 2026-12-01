@@ -15,5 +15,7 @@ importFrom(dplyr,select)
 importFrom(haven,labelled)
 importFrom(magrittr,"%>%")
 importFrom(rlang,enquos)
-importFrom(utils,download.file)
-importFrom(utils,untar)
+importFrom(utils,
+  download.file,
+  untar
+)
